@@ -46,4 +46,5 @@ Property | Type | Since version | Meaning
 `tabSize` | `int` | pre 0.12 | size of tabulator in spaces. **project reindex is necessary after changing the value !**
 `handleRenamedFiles` | `boolean` | 1.1 | disables or enables handling of renamed files
 `historyEnabled` | `boolean` | 1.1 | enables or disables history for particular project
+`indexed` | boolean | XXX | marks the project (not) indexed. When the value is `False`, the project is not displayed in the web application.
 `mergeCommitsEnabled` | `boolean` | 1.6.5 | enables or disables storing merge commits in history
