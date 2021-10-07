@@ -8,7 +8,7 @@
 - [Default projects](#default-projects)
 - [Path Descriptions](#path-descriptions)
 - [Configuration tunables](#configuration-tunables)
-- [Optional setup of security manager for Tomcat](#Optional-setup-of-security-manager-for-Tomcat)
+
 <!-- tocstop -->
 
 # Java system properties
