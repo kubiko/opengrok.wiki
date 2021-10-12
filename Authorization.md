@@ -123,4 +123,17 @@ For more complex deployments, one can configure stack of stacks of plugins. This
 
 ## Debugging
 
+### Chatty page
+
 For basic overview of how the authorization stack looks like set the `chattyStatusPage` option to true (see https://github.com/oracle/opengrok/wiki/Webapp-configuration#configuration-tunables) and display the status page (e.g. `http://YOURHOST:PORT/source/status.jsp`).
+
+### Tomcat logging
+
+In general, it should be possible to increase log level in Tomcat's
+`logging.properties` file to get more verbose logging, for example:
+
+```
+org.opengrok.level = FINEST
+
+opengrok.auth.level = FINEST
+```
