@@ -74,6 +74,14 @@ This plugin depends on the `UserPlugin` (which sets the `User` object as a reque
 
 ---
 
+## FalsePlugin
+
+denies everything
+
+## TruePlugin
+
+allows everything
+
 # LDAP plugins
 
 Each of the LDAP plugins performs a query to LDAP server to determine whether to allow the request.
