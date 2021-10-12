@@ -4,13 +4,13 @@ The [authorization framework](https://github.com/oracle/opengrok/wiki/Authorizat
 
 ## UserPlugin
 
-The `UserPlugin` constructs a `User` object and sets it as a request attribute. This object can be then used by other plugins down the stack. The object is constructed using properties of the request, namely its attributes and/or HTTP headers. The `User` object has 2 main properties: `id` and `username`. The can be expanded by other plugins using `%guid%` and `%username%`, respectively.
+The `UserPlugin` constructs a `User` object and sets it as a request attribute. This object can be then used by other plugins down the stack. The object is constructed using properties of the request, namely its attributes and/or HTTP headers. The `User` object has 2 main properties: `id` and `username`. The can be expanded by other plugins using `%guid%` and `%username%`, respectively, or referenced directly.
 
 ### Decoders
 
 Name | Purpose
 --- | ---
-`UserPrincipalDecoder` | uses `getRemoteUser()` Java EE API to retrieve information about the user. This works for example for the HTTP Basic authentication.
+`UserPrincipalDecoder` | uses `getRemoteUser()` Java EE API to retrieve information about the user (`username`). This works for example for the HTTP Basic authentication.
 `MellonHeaderDecoder` | decodes `mod_mellon` HTTP headers, namely `MELLON_email` (`id`) and `MELLON_username` (`username`)
 `OSSOHeaderDecoder` | decodes Oracle SSO HTTP headers, namely `osso-subscriber-dn` (`username`) and `osso-user-guid` (`id`)
 
