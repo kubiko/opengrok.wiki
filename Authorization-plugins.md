@@ -35,6 +35,36 @@ Name | Purpose
             </void>
 ```
 
+### Debugging
+
+The plugin has a special property called `fake` that allows to insert custom headers
+with the `fake-` prefix that would be evaluated instead of the usual SSO headers.
+
+Header insertion can be done e.g. using the Modify headers Firefox plugin.
+
+```xml
+        <!-- get user cred from HTTP headers -->
+        <void method="add">
+            <object class="org.opengrok.indexer.authorization.AuthorizationPlugin">
+                <void property="name">
+                    <string>opengrok.auth.plugin.UserPlugin</string>
+                </void>
+                <void property="flag">
+                    <string>REQUISITE</string>
+                </void>
+
+                <!-- set fake parameter to true to allow insertion of custom headers -->
+                <void property="setup">
+                        <void method="put">
+                                <string>fake</string>
+                                <boolean>true</boolean>
+                        </void>
+                </void>
+            </object>
+        </void>
+
+```
+
 ## UserWhiteListPlugin
 
 Checks a field of the `User` object against a whitelist stored in a text file (one entry per line). By default the plugin checks the `username` field of the `User object`. It can be configured to check either the `username` or the `id` field.
