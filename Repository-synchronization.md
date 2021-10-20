@@ -167,6 +167,8 @@ If there are no incoming changes, `opengrok-mirror` exits with return code of 2.
 
 The `incoming_check` configuration property can be used to override. It can be set on global and per project level.
 
+There is a special case: if the project being mirrored has not been indexed yet, the incoming check will be overridden. This is useful when adding a new project and running `opengrok-sync` that has `opengrok-mirror -I` in the configuration.
+
 ## Disabled project handling
 
 It is possible to configure a command to be called/executed for disabled projects. Like with `opengrok-sync` this supports both RESTful API calls as well as command execution. This allows for instance to tag the disabled projects with Messages so they are annotated in the UI (set the duration to be less than mirroring/syncing period to avoid duplicating messages).
