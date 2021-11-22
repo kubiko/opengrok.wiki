@@ -48,3 +48,7 @@ Property | Type | Since version | Meaning
 `historyEnabled` | `boolean` | 1.1 | enables or disables history for particular project
 `indexed` | boolean | XXX | marks the project (not) indexed. When the value is `False`, the project is not displayed in the web application.
 `mergeCommitsEnabled` | `boolean` | 1.6.5 | enables or disables storing merge commits in history
+`bugPage` | String | 1.7.22 | URL of service where one can query information about bugs
+`bugPattern` | String | ditto | regular expression to extract bug identification. The regexp is expected to have a single group.
+`reviewPage` | String | ditto | similar to `bugPage` but for code review links
+`reviewPattern` | String | ditto | similar to `bugPattern` but for code review links
