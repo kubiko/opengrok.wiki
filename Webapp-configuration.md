@@ -39,7 +39,7 @@ There are various files that can be placed under data root directory (e.g. `/var
 
 The directory where to find include files can be configured in the read-only configuration with the `includeRoot` property.
 
-In general, be careful with what you put inside these files. Especially the `header_include` is sensitive - if you put too high elements in there, it could corrupt the rendering of the pages.
+In general, be careful with what you put inside these files. Especially the `header_include` is sensitive - if you put too high elements in there, it could corrupt the rendering of the pages. Take a look at https://github.com/oracle/opengrok/issues/3777 on how to modify the overall header height for scopes to work properly.
 
 Note that the contents of these files are cached in the web application for performance. If you need to reload the content use the `/system/includes/reload` API endpoint - see https://github.com/oracle/opengrok/wiki/Web-services for details.
 
