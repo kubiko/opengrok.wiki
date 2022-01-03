@@ -192,9 +192,9 @@ Tunable | Type | Since version | Meaning
 `allowLeadingWildcard` | `boolean` | XXX | If set to `true`, allow queries to start with wildcards (e.g. `*` or `?`).
 `authorizationWatchdogEnabled` | `boolean` | XXX | If set to `true`, observe changes to the authorization plugin directory and reload plugins if there was any change.
 `messageLimit` | `int` | XXX | maximum number of messages in the system (see https://github.com/oracle/opengrok/wiki/Web-services)
-`interactiveCommandTimeout` | `int`  | 1.4.4 | timeout in seconds of external commands executed from the UI
-`webappStartCommandTimeout` | `int` | 1.4.4 | timeout in seconds of external commands executed during web application start
-`restfulCommandTimeout` | `int` | 1.4.4 | timeout in seconds of external commands executed via RESTful API
+`interactiveCommandTimeout` | `int`  | 1.4.4 | timeout in seconds of external commands executed from the UI. Default is 30 seconds.
+`webappStartCommandTimeout` | `int` | 1.4.4 | timeout in seconds of external commands executed during web application start. Default is 5 seconds.
+`restfulCommandTimeout` | `int` | 1.4.4 | timeout in seconds of external commands executed via RESTful API. Default is 60 seconds.
 `includeRoot` | `String` | XXX | root directory of include files (see the Include files section above)
 `chattyStatusPage` | `boolean` | XXX | display verbose information on the status page (e.g. `http://YOURHOST:8080/source/status.jsp`), for instance the details of the authorization stack. This should only be enabled on non-production instance as everyone would get to see the complete authorization stack.
 `authenticationTokens` | `Set<String>` | 1.5.9 | Authentication Bearer tokens. These are necessary to access some parts of the [RESTful API](https://github.com/oracle/opengrok/wiki/Web-services).
