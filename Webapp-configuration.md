@@ -203,6 +203,8 @@ Tunable | Type | Since version | Meaning
 `ctags` | String | XXX | path to Universal ctags binary. Needed for the `webappCtags` tunable.
 `repositoryInvalidationParallelism` | int | 1.7.24 | This is used to set the concurrency level for invalidating repositories. This is performed e.g. whenever new configuration is set in the web application so that the web application has fresh view of projects. Typically this happens at the end of the indexing (if using the -U Indexer option). To alleviate the load caused by this invalidation process, this property can be set to value lower than the default. On web app startup, `indexerParallelism` tunable is used instead. The default value is half of the number of available processors on the machine.
 `serverName` | String | 1.7.25 | Used to set server name in an environment where the application server runs behind reverse proxy. This is needed to generate correct URLs for OpenSearch and RSS.
+`contextLimit` | `int` | XXX | total number of context lines per file to show in search results in cases where it is limited. Default is 10.
+`contextSurround` | `int` | XXX | number of context lines to show before or after any match in search results. Default is 0.
 
 Read-only configuration snippet for the `authenticationTokens`:
 
