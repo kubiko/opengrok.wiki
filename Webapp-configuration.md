@@ -191,7 +191,7 @@ Tunable | Type | Since version | Meaning
 `pluginDirectory` | `String` | XXX | absolute path of [authorization framework](https://github.com/oracle/opengrok/wiki/Authorization) plugin directory
 `allowLeadingWildcard` | `boolean` | XXX | If set to `true`, allow queries to start with wildcards (e.g. `*` or `?`).
 `authorizationWatchdogEnabled` | `boolean` | XXX | If set to `true`, observe changes to the authorization plugin directory and reload plugins if there was any change.
-`messageLimit` | int | XXX | maximum number of messages in the system (see https://github.com/oracle/opengrok/wiki/Web-services)
+`messageLimit` | `int` | XXX | maximum number of messages in the system (see https://github.com/oracle/opengrok/wiki/Web-services)
 `interactiveCommandTimeout` | `int`  | 1.4.4 | timeout in seconds of external commands executed from the UI
 `webappStartCommandTimeout` | `int` | 1.4.4 | timeout in seconds of external commands executed during web application start
 `restfulCommandTimeout` | `int` | 1.4.4 | timeout in seconds of external commands executed via RESTful API
@@ -201,7 +201,7 @@ Tunable | Type | Since version | Meaning
 `allowInsecureTokens` | `boolean` | 1.5.13 | allow API tokens to be used over insecure channel (i.e. HTTP as opposed to HTTPS). Normally they are allowed over HTTPS only.
 `webappCtags` | `boolean` | XXX | If set to true, the web application will generate definitions for historical versions of a file so that they can appear in the Navigate window. The default is `false`. This requires correct path to Universal ctags set via the `ctags` tunable.
 `ctags` | `String` | XXX | path to Universal ctags binary. Needed for the `webappCtags` tunable.
-`repositoryInvalidationParallelism` | int | 1.7.24 | This is used to set the concurrency level for invalidating repositories. This is performed e.g. whenever new configuration is set in the web application so that the web application has fresh view of projects. Typically this happens at the end of the indexing (if using the -U Indexer option). To alleviate the load caused by this invalidation process, this property can be set to value lower than the default. On web app startup, `indexerParallelism` tunable is used instead. The default value is half of the number of available processors on the machine.
+`repositoryInvalidationParallelism` | `int` | 1.7.24 | This is used to set the concurrency level for invalidating repositories. This is performed e.g. whenever new configuration is set in the web application so that the web application has fresh view of projects. Typically this happens at the end of the indexing (if using the -U Indexer option). To alleviate the load caused by this invalidation process, this property can be set to value lower than the default. On web app startup, `indexerParallelism` tunable is used instead. The default value is half of the number of available processors on the machine.
 `serverName` | `String` | 1.7.25 | Used to set server name in an environment where the application server runs behind reverse proxy. This is needed to generate correct URLs for OpenSearch and RSS.
 `contextLimit` | `int` | XXX | total number of context lines per file to show in search results in cases where it is limited. Default is 10.
 `contextSurround` | `int` | XXX | number of context lines to show before or after any match in search results. Default is 0.
