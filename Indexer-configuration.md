@@ -18,6 +18,8 @@ Tunable | Type | Meaning
 `historyChunkCount` | `int` | maximum count of changesets to process in one go when creating history cache. This setting overrides per repository values. So far only Mercurial and Git can generate the history cache in chunks, their values being 128k and 64k, respectively. Increasing this value may lead to better indexing times at the cost of higher heap size requirements and vice versa.
 `historyCachePerPartesEnabled` | `boolean` | when set to false, per partes history cache creation is disabled, i.e. history cache is created in one go. This is handy for those who have repositories with sizeable history (either in terms of number of changesets or changed files or both; thinking hundreds **thousands** of changesets) and can throw lots of memory on the JVM (think tens of gigabytes) for the sake of speeding the indexing. This tunable is usable especially when reindexing from scratch. default is `true`.
 `xrefTimeout` | `int` | maximum timeout for generating xref for single file in seconds. If the xref is not generated within this time, the work is canceled. The default value is 30.
+`connectTimeout` | `int` | connect timeout in seconds for API calls done by the indexer. Default is 3 seconds.
+`apiTimeout` | `int` | API timeout in seconds for asynchronous API calls done by the indexer. This is the overall time spent waiting for the task associated with the API call to complete. Default is 300 seconds (5 minutes). The individual API calls to check the state that happen every second are governed by the `connectTimeout` so in reality the overall time can be `connectTimeout * apiTimeout` in the worst case.
 
 Use the types from the table e.g. as follows:
 
