@@ -187,7 +187,7 @@ Tunable | Type | Since version | Meaning
 `bugPage` | String | XXX | URL used to display links to bugs detected with `bugPattern` in the Comments column in History view. This is also configurable on per project level.
 `bugPattern` | String | XXX | regular expression pattern to detect bug number that will be appended to `bugPage`. This is also configurable on per project level.
 `reviewPage` | String | XXX | URL used to display link to architecture review cases in the Comments column in History view. This is also configurable on per project level.
-`reviewPattern` | String | XXX | regular expression pattern to extract architecture review case identification which will be appended to the URL in `reviewPage`.
+`reviewPattern` | String | XXX | regular expression pattern to extract architecture review case identification which will be appended to the URL in `reviewPage`. This is also configurable on per project level.
 `pluginDirectory` | String | XXX | absolute path of [authorization framework](https://github.com/oracle/opengrok/wiki/Authorization) plugin directory
 `allowLeadingWildcard` | boolean | XXX | If set to `true`, allow queries to start with wildcards (e.g. `*` or `?`).
 `authorizationWatchdogEnabled` | boolean | XXX | If set to `true`, observe changes to the authorization plugin directory and reload plugins if there was any change.
