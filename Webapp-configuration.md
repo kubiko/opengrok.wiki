@@ -205,6 +205,7 @@ Tunable | Type | Since version | Meaning
 `serverName` | `String` | 1.7.25 | Used to set server name in an environment where the application server runs behind reverse proxy. This is needed to generate correct URLs for OpenSearch and RSS.
 `contextLimit` | `int` | XXX | total number of context lines per file to show in search results in cases where it is limited. Default is 10.
 `contextSurround` | `int` | XXX | number of context lines to show before or after any match in search results. Default is 0.
+`fetchHistoryWhenNotInCache` | `boolean` | XXX | avoid generating history for individual files when indexing. This prevents excess commands if the history log for top-level directory of a project cannot be retrieved for some reason (e.g. the command to get the history log fails) at the cost of not having history for given project available (if projects are enabled). This is specific to SCMs that can generate history for directories (e.g. Mercurial, Git, ...).
 
 Read-only configuration snippet for the `authenticationTokens`:
 
