@@ -65,7 +65,7 @@ projects:
     proxy: true
     hooks:
       post: jdk_post.sh
-  dpdk-next-net
+  dpdk-next-net:
     strip_outgoing: true
 ```
 
