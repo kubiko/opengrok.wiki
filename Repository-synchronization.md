@@ -65,6 +65,8 @@ projects:
     proxy: true
     hooks:
       post: jdk_post.sh
+  dpdk-next-net
+    strip_outgoing: true
 ```
 
 In the above config, the `userland` project will be run with environment variables in the `proxy` section, plus it will also run scripts specified in the `hook` section before and after all its repositories are synchronized. The hook scripts will be run with the current working directory set to that of the project.
@@ -168,6 +170,14 @@ If there are no incoming changes, `opengrok-mirror` exits with return code of 2.
 The `incoming_check` configuration property can be used to override. It can be set on global and per project level.
 
 There is a special case: if the project being mirrored has not been indexed yet, the incoming check will be overridden. This is useful when adding a new project and running `opengrok-sync` that has `opengrok-mirror -I` in the configuration.
+
+## Strip outgoing changesets
+
+The `opengrok-mirror` can be run with the `--strip-outgoing` option to check whether there are any outgoing changesets in repositories of given project(s) and strip these before synchronization of the repositories. If such changes are found and stripped, the project data (not source code) will be deleted so that the project can be reindexed from scratch.
+
+This is handy when performing synchronization of a repository that often rewrites the history.
+
+The `strip_outgoing` configuration property can be used to override. It can be set on global and per project level.
 
 ## Disabled project handling
 
