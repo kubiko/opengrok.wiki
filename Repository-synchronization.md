@@ -191,14 +191,15 @@ Command examples:
 
 ### API call:
 ```yml
-disabled_command:                                                               
-  command:                                                                     
-    - http://localhost:8080/source/api/v1/messages                             
-    - POST                                                                     
-    - messageLevel: info                                                           
-      duration: PT1M                                                           
-      tags: ['%PROJECT%']                                                      
-      text: disabled project                                                   
+disabled_command:
+  call:
+    uri: '%URL%/api/v1/messages'
+    method: POST
+    data:
+      messageLevel: warning
+      duration: PT1H
+      tags: ['%PROJECT%']
+      text: resync + reindex in progress
 projects:
   foo:
     disabled: true
@@ -207,6 +208,7 @@ projects:
     disabled-reason: "bar is not active anymore"
 ```
 With the above config, a Message will be sent to the OpenGrok web application that will in turn be visible in the user interface for particular project. For project `foo`, simple `disabled project` message will appear. For the `bar` project, message `disabled project: bar is not active anymore` message will appear. For more documentation on RESTful API for the web application see https://github.com/oracle/opengrok/wiki/Web-services
+
 ### command exec:
 ```yml
 disabled_command:                                                               
