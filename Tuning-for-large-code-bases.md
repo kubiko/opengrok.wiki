@@ -1,3 +1,5 @@
+If you landed on this page, chances are that you hit some problem w.r.t. scaling/latencies/performance etc. The initial step should be to setup [monitoring](https://github.com/oracle/opengrok/wiki/Monitoring) to see related problems more clearly.
+
 ## JVM
 
 In general it is recommended to run both the indexer and web application with `-XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/some/sensible/place/to/store/jvm/dumps` in order to capture the JVM dumps in case of out-of-memory exception so that is possible to analyze the dumps with tools like `jhat` or http://www.eclipse.org/mat/
