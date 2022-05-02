@@ -69,7 +69,7 @@ OPENGROK_LOGGER_CONFIG_PATH | add `-Djava.util.logging.config.file=...` to -J
   ```
 - deploy:
   ```
-   opengrok-deploy -c /opengrok/etc/configuration.xml -D /opengrok/dist/lib/source.war \
+   opengrok-deploy -c /opengrok/etc/configuration.xml /opengrok/dist/lib/source.war \
        /var/tomcat8/webapps
   ```
 - new `opengrok-sync` config example (together with `opengrok-reindex-project` example): see [Repository synchronization](/OpenGrok/OpenGrok/wiki/Repository-synchronization)
