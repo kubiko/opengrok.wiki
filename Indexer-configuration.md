@@ -20,6 +20,7 @@ Tunable | Type | Meaning
 `xrefTimeout` | `int` | maximum timeout for generating xref for single file in seconds. If the xref is not generated within this time, the work is canceled. The default value is 30.
 `connectTimeout` | `int` | connect timeout in seconds for API calls done by the indexer. Default is 3 seconds.
 `apiTimeout` | `int` | API timeout in seconds for asynchronous API calls done by the indexer. This is the overall time spent waiting for the task associated with the API call to complete. Default is 300 seconds (5 minutes). The individual API calls to check the state that happen every second are governed by the `connectTimeout` so in reality the overall time can be `connectTimeout * apiTimeout` in the worst case.
+`generateHtml` | `boolean` | Economy mode, i.e. whether to generate "xref" (cross-reference files) on disk. Default is `true`.
 
 Use the types from the table e.g. as follows:
 
