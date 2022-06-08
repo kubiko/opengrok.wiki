@@ -21,6 +21,7 @@ Tunable | Type | Meaning
 `connectTimeout` | `int` | connect timeout in seconds for API calls done by the indexer. Default is 3 seconds.
 `apiTimeout` | `int` | API timeout in seconds for asynchronous API calls done by the indexer. This is the overall time spent waiting for the task associated with the API call to complete. Default is 300 seconds (5 minutes). The individual API calls to check the state that happen every second are governed by the `connectTimeout` so in reality the overall time can be `connectTimeout * apiTimeout` in the worst case.
 `generateHtml` | `boolean` | Economy mode, i.e. whether to generate "xref" (cross-reference files) on disk. Default is `true`.
+`historyBasedReindex` | `boolean` | If enabled, it will use SCM to gather list of files to reindex. This should be generally faster than traversing the directory structure. The initial indexing will use the directory traversal even if this is enabled. Requires projects to be enabled. Works for Mercurial and Git. If a project contains any other repository types, the indexer will fall back to the directory traversal method. History and history cache has to be enabled for this to work. Default is `true`.
 
 Use the types from the table e.g. as follows:
 
