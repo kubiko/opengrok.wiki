@@ -9,7 +9,7 @@ Here's an example of dead simple configuration for indexer:
 ```
 handlers = java.util.logging.FileHandler, java.util.logging.ConsoleHandler
 
-.level= FINEST
+.level = FINEST
 
 java.util.logging.FileHandler.pattern = /opengrok/log/opengrok%g.%u.log
 java.util.logging.FileHandler.append = false
