@@ -1,6 +1,6 @@
 ## Debugging via logging
 
-OpenGrok uses just [the standard Java logging](https://docs.oracle.com/javase/10/core/java-logging-overview.htm) (so there are no worries with Log4J vulnerabilities). So, to specify a configuration, use the `java.util.logging.config.file` Java system property, which means running the respective Java process with `-Djava.util.logging.config.file=insert/the/location/of/your/logging.properties`
+OpenGrok uses just [the standard Java logging](https://docs.oracle.com/javase/10/core/java-logging-overview.htm) (so there are no worries with Log4J vulnerabilities). So, to specify a configuration, use the `java.util.logging.config.file` Java system property, which means running the respective Java process (whether that is indexer or the web app) with `-Djava.util.logging.config.file=insert/the/location/of/your/logging.properties`
 
 ### Indexer
 
