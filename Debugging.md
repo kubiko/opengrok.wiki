@@ -21,7 +21,7 @@ java.util.logging.ConsoleHandler.level = WARNING
 java.util.logging.ConsoleHandler.formatter = org.opengrok.indexer.logger.formatter.SimpleFileLogFormatter
 ```
 
-The point is that the file handler will log verbose messages (down to the `FINEST` level) to a file (which is rotated), while the console handler will display just the `WARNING` log entries (and more serious) to the console.
+The point is that the file handler will log more verbose messages (down to the `FINEST` level) to a file (which is rotated), while the console handler will display just the `WARNING` log entries (and more serious) to the console.
 
 ### Web application
 
