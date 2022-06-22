@@ -3,11 +3,11 @@
 ### Web application
 
 To make the web application to emit more log messages, increase the log level in appropriate configuration file.
-E.g. if running with Tomcat that stores the configuration under `/var/tomcat8/conf`, append this line:
+E.g. if running with Tomcat that stores the configuration under `/var/tomcat/conf`, append this line:
 ```
 org.opengrok.level = ALL
 ```
-to the `conf/logging.properties` file and make sure Tomcat is actually using this file - in Tomcat process' arguments, check for `-Djava.util.logging.config.file=/your_tomcat_location_here/conf/logging.properties`. Restart Tomcat so the changes are put into effect.
+to the `/var/tomcat/conf/logging.properties` file and make sure Tomcat is actually using this file - in Tomcat process' arguments, check for `-Djava.util.logging.config.file=/var/tomcat/conf/logging.properties`. Restart Tomcat so the changes are put into effect.
 
 ## Attaching a debugger
 
