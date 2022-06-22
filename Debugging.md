@@ -7,7 +7,7 @@ OpenGrok uses just [the standard Java logging](https://docs.oracle.com/javase/10
 Here's an example of dead simple configuration for indexer:
 
 ```
-handlers= java.util.logging.FileHandler, java.util.logging.ConsoleHandler
+handlers = java.util.logging.FileHandler, java.util.logging.ConsoleHandler
 
 .level= FINEST
 
