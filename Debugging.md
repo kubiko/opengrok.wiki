@@ -1,5 +1,28 @@
 ## Debugging via logging
 
+OpenGrok uses just [the standard Java logging](https://docs.oracle.com/javase/10/core/java-logging-overview.htm) (so there are no worries with Log4J vulnerabilities). So, to specify a configuration, use the `java.util.logging.config.file` Java system property, which means running the respective Java process with `-Djava.util.logging.config.file=insert/the/location/of/your/logging.properties`
+
+### Indexer
+
+Here's an example of dead simple configuration for indexer:
+
+```
+handlers= java.util.logging.FileHandler, java.util.logging.ConsoleHandler
+
+.level= FINEST
+
+java.util.logging.FileHandler.pattern = /opengrok/log/opengrok%g.%u.log
+java.util.logging.FileHandler.append = false
+java.util.logging.FileHandler.limit = 0
+java.util.logging.FileHandler.count = 12
+java.util.logging.FileHandler.formatter = org.opengrok.indexer.logger.formatter.SimpleFileLogFormatter
+
+java.util.logging.ConsoleHandler.level = WARNING
+java.util.logging.ConsoleHandler.formatter = org.opengrok.indexer.logger.formatter.SimpleFileLogFormatter
+```
+
+The point is that the file handler will log verbose messages (down to the `FINEST` level) to a file (which is rotated), while the console handler will display just the `WARNING` log entries (and more serious) to the console.
+
 ### Web application
 
 To make the web application to emit more log messages, increase the log level in appropriate configuration file.
