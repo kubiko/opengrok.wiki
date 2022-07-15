@@ -40,15 +40,15 @@ The setting of per-project tunables is done in read-only configuration file (see
 
 ## Properties
 
-Property | Type | Since version | Meaning
---------|------|---------------|--------
-`navigateWindowEnabled` | `boolean` | 1.1 | display navigate window automatically when browsing xrefs
-`tabSize` | `int` | pre 0.12 | size of tabulator in spaces. **project reindex is necessary after changing the value !**
-`handleRenamedFiles` | `boolean` | 1.1 | disables or enables handling of renamed files
-`historyEnabled` | `boolean` | 1.1 | enables or disables history for particular project
-`indexed` | boolean | XXX | marks the project (not) indexed. When the value is `False`, the project is not displayed in the web application.
-`mergeCommitsEnabled` | `boolean` | 1.6.5 | enables or disables storing merge commits in history
-`bugPage` | String | 1.7.22 | URL of service where one can query information about bugs
-`bugPattern` | String | ditto | regular expression to extract bug identification. The regexp is expected to have a single group.
-`reviewPage` | String | ditto | similar to `bugPage` but for code review links
-`reviewPattern` | String | ditto | similar to `bugPattern` but for code review links
+Property | Type | Meaning
+--------|------|---------------
+`navigateWindowEnabled` | `boolean` | display navigate window automatically when browsing xrefs
+`tabSize` | `int` | size of tabulator in spaces. **project reindex is necessary after changing the value !**
+`handleRenamedFiles` | `boolean` | disables or enables handling of renamed files
+`historyEnabled` | `boolean` | enables or disables history for particular project
+`indexed` | boolean | marks the project (not) indexed. When the value is `False`, the project is not displayed in the web application.
+`mergeCommitsEnabled` | `boolean` | enables or disables storing merge commits in history
+`bugPage` | String | URL of service where one can query information about bugs
+`bugPattern` | String | regular expression to extract bug identification. The regexp is expected to have a single group.
+`reviewPage` | String | similar to `bugPage` but for code review links
+`reviewPattern` | String | similar to `bugPattern` but for code review links
