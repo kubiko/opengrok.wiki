@@ -179,34 +179,34 @@ So, it is only necessary to invoke the API endpoint when path description update
 
 These can be set in https://github.com/OpenGrok/OpenGrok/wiki/Read-only-configuration
 
-Tunable | Type | Since version | Meaning
---------|------|---------------|--------
-`navigateWindowEnabled` | `boolean` | 1.1 | display navigate window automatically when browsing xrefs, can be overridden on project level (see https://github.com/oracle/opengrok/wiki/Per-project-configuration)
-`userPage` | `String` | XXX | URL used to display links to user info in the Author column in the History view, e.g. `http://www.myserver.org/viewProfile.jspa?username="` . Can be also controlled with indexer `--userPage` option.
-`userPageSuffix` | `String` | XXX | Suffix for the `userPage` URL. Can be also controlled with indexer `--userPageSuffix` option.
-`bugPage` | `String` | XXX | URL used to display links to bugs detected with `bugPattern` in the Comments column in History view. This is also configurable on per project level.
-`bugPattern` | `String` | XXX | regular expression pattern to detect bug number that will be appended to `bugPage`. This is also configurable on per project level.
-`reviewPage` | `String` | XXX | URL used to display link to architecture review cases in the Comments column in History view. This is also configurable on per project level.
-`reviewPattern` | `String` | XXX | regular expression pattern to extract architecture review case identification which will be appended to the URL in `reviewPage`. This is also configurable on per project level.
-`pluginDirectory` | `String` | XXX | absolute path of [authorization framework](https://github.com/oracle/opengrok/wiki/Authorization) plugin directory
-`allowLeadingWildcard` | `boolean` | XXX | If set to `true`, allow queries to start with wildcards (e.g. `*` or `?`).
-`authorizationWatchdogEnabled` | `boolean` | XXX | If set to `true`, observe changes to the authorization plugin directory and reload plugins if there was any change.
-`messageLimit` | `int` | XXX | maximum number of messages in the system (see https://github.com/oracle/opengrok/wiki/Web-services)
-`interactiveCommandTimeout` | `int`  | 1.4.4 | timeout in seconds of external commands executed from the UI. Default is 30 seconds.
-`webappStartCommandTimeout` | `int` | 1.4.4 | timeout in seconds of external commands executed during web application start. Default is 5 seconds.
-`restfulCommandTimeout` | `int` | 1.4.4 | timeout in seconds of external commands executed via RESTful API. Default is 60 seconds.
-`includeRoot` | `String` | XXX | root directory of include files (see the Include files section above)
-`chattyStatusPage` | `boolean` | XXX | display verbose information on the status page (e.g. `http://YOURHOST:8080/source/status.jsp`), for instance the details of the authorization stack. This should only be enabled on non-production instance as everyone would get to see the complete authorization stack.
-`authenticationTokens` | `Set<String>` | 1.5.9 | Authentication Bearer tokens. These are necessary to access some parts of the [RESTful API](https://github.com/oracle/opengrok/wiki/Web-services).
-`allowInsecureTokens` | `boolean` | 1.5.13 | allow API tokens to be used over insecure channel (i.e. HTTP as opposed to HTTPS). Normally they are allowed over HTTPS only.
-`webappCtags` | `boolean` | XXX | If set to true, the web application will generate definitions for historical versions of a file so that they can appear in the Navigate window. The default is `false`. This requires correct path to Universal ctags set via the `ctags` tunable.
-`ctags` | `String` | XXX | path to Universal ctags binary. Needed for the `webappCtags` tunable.
-`repositoryInvalidationParallelism` | `int` | 1.7.24 | This is used to set the concurrency level for invalidating repositories. This is performed e.g. whenever new configuration is set in the web application so that the web application has fresh view of projects. Typically this happens at the end of the indexing (if using the -U Indexer option). To alleviate the load caused by this invalidation process, this property can be set to value lower than the default. On web app startup, `indexerParallelism` tunable is used instead. The default value is half of the number of available processors on the machine.
-`serverName` | `String` | 1.7.25 | Used to set server name in an environment where the application server runs behind reverse proxy. This is needed to generate correct URLs for OpenSearch and RSS.
-`contextLimit` | `int` | XXX | total number of context lines per file to show in search results in cases where it is limited. Default is 10.
-`contextSurround` | `int` | XXX | number of context lines to show before or after any match in search results. Default is 0.
-`fetchHistoryWhenNotInCache` | `boolean` | XXX | avoid generating history for individual files when indexing. This prevents excess commands if the history log for top-level directory of a project cannot be retrieved for some reason (e.g. the command to get the history log fails) at the cost of not having history for given project available (if projects are enabled). This is specific to SCMs that can generate history for directories (e.g. Mercurial, Git, ...).
-`displayRepositories` | `boolean` | XXX | If false, do not display listing or projects/repositories on the index page. Default true. This is handy if there is a huge amount of repositories/projects to keep the index page loading/rendering time low.
+Tunable | Type | Meaning
+--------|------|---------------
+`navigateWindowEnabled` | `boolean` | display navigate window automatically when browsing xrefs, can be overridden on project level (see https://github.com/oracle/opengrok/wiki/Per-project-configuration)
+`userPage` | `String` | URL used to display links to user info in the Author column in the History view, e.g. `http://www.myserver.org/viewProfile.jspa?username="` . Can be also controlled with indexer `--userPage` option.
+`userPageSuffix` | `String` | Suffix for the `userPage` URL. Can be also controlled with indexer `--userPageSuffix` option.
+`bugPage` | `String` | URL used to display links to bugs detected with `bugPattern` in the Comments column in History view. This is also configurable on per project level.
+`bugPattern` | `String` | regular expression pattern to detect bug number that will be appended to `bugPage`. This is also configurable on per project level.
+`reviewPage` | `String` | URL used to display link to architecture review cases in the Comments column in History view. This is also configurable on per project level.
+`reviewPattern` | `String` | regular expression pattern to extract architecture review case identification which will be appended to the URL in `reviewPage`. This is also configurable on per project level.
+`pluginDirectory` | `String` | absolute path of [authorization framework](https://github.com/oracle/opengrok/wiki/Authorization) plugin directory
+`allowLeadingWildcard` | `boolean` | If set to `true`, allow queries to start with wildcards (e.g. `*` or `?`).
+`authorizationWatchdogEnabled` | `boolean` | If set to `true`, observe changes to the authorization plugin directory and reload plugins if there was any change.
+`messageLimit` | `int` | maximum number of messages in the system (see https://github.com/oracle/opengrok/wiki/Web-services)
+`interactiveCommandTimeout` | `int`  | timeout in seconds of external commands executed from the UI. Default is 30 seconds.
+`webappStartCommandTimeout` | `int` | timeout in seconds of external commands executed during web application start. Default is 5 seconds.
+`restfulCommandTimeout` | `int` | timeout in seconds of external commands executed via RESTful API. Default is 60 seconds.
+`includeRoot` | `String` | root directory of include files (see the Include files section above)
+`chattyStatusPage` | `boolean` | display verbose information on the status page (e.g. `http://YOURHOST:8080/source/status.jsp`), for instance the details of the authorization stack. This should only be enabled on non-production instance as everyone would get to see the complete authorization stack.
+`authenticationTokens` | `Set<String>` | Authentication Bearer tokens. These are necessary to access some parts of the [RESTful API](https://github.com/oracle/opengrok/wiki/Web-services).
+`allowInsecureTokens` | `boolean` | allow API tokens to be used over insecure channel (i.e. HTTP as opposed to HTTPS). Normally they are allowed over HTTPS only.
+`webappCtags` | `boolean` | If set to true, the web application will generate definitions for historical versions of a file so that they can appear in the Navigate window. The default is `false`. This requires correct path to Universal ctags set via the `ctags` tunable.
+`ctags` | `String` | path to Universal ctags binary. Needed for the `webappCtags` tunable.
+`repositoryInvalidationParallelism` | `int` | This is used to set the concurrency level for invalidating repositories. This is performed e.g. whenever new configuration is set in the web application so that the web application has fresh view of projects. Typically this happens at the end of the indexing (if using the -U Indexer option). To alleviate the load caused by this invalidation process, this property can be set to value lower than the default. On web app startup, `indexerParallelism` tunable is used instead. The default value is half of the number of available processors on the machine.
+`serverName` | `String` | Used to set server name in an environment where the application server runs behind reverse proxy. This is needed to generate correct URLs for OpenSearch and RSS.
+`contextLimit` | `int` | total number of context lines per file to show in search results in cases where it is limited. Default is 10.
+`contextSurround` | `int` | number of context lines to show before or after any match in search results. Default is 0.
+`fetchHistoryWhenNotInCache` | `boolean` | avoid generating history for individual files when indexing. This prevents excess commands if the history log for top-level directory of a project cannot be retrieved for some reason (e.g. the command to get the history log fails) at the cost of not having history for given project available (if projects are enabled). This is specific to SCMs that can generate history for directories (e.g. Mercurial, Git, ...).
+`displayRepositories` | `boolean` | If false, do not display listing or projects/repositories on the index page. Default true. This is handy if there is a huge amount of repositories/projects to keep the index page loading/rendering time low.
 
 Read-only configuration snippet for the `authenticationTokens`:
 
