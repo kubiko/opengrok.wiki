@@ -14,7 +14,7 @@ Each project can have its own set of properties. These control various aspects o
 
 The setting of per-project tunables is done in read-only configuration file (see https://github.com/OpenGrok/OpenGrok/wiki/Read-only-configuration). The file can look like this:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <java version="1.8.0_121" class="java.beans.XMLDecoder">
  <object class="org.opengrok.indexer.configuration.Configuration" id="Configuration0">
@@ -48,7 +48,9 @@ Property | Type | Meaning
 `historyEnabled` | `boolean` | enables or disables history for particular project
 `indexed` | boolean | marks the project (not) indexed. When the value is `False`, the project is not displayed in the web application.
 `mergeCommitsEnabled` | `boolean` | enables or disables storing merge commits in history
-`bugPage` | String | URL of service where one can query information about bugs
-`bugPattern` | String | regular expression to extract bug identification. The regexp is expected to have a single group.
-`reviewPage` | String | similar to `bugPage` but for code review links
-`reviewPattern` | String | similar to `bugPattern` but for code review links
+`bugPage` | `string` | URL of service where one can query information about bugs
+`bugPattern` | `string` | regular expression to extract bug identification. The regexp is expected to have a single group.
+`reviewPage` | `string` | similar to `bugPage` but for code review links
+`reviewPattern` | `string` | similar to `bugPattern` but for code review links
+`username` | `string` | username to use for repository authentication. Common for all repositories of given project. Currently works for Subversion repositories only.
+`password` | `string` | password to use for repository authentication. Common for all repositories of given project. Currently works for Subversion repositories only.
