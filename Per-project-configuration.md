@@ -46,7 +46,7 @@ Property | Type | Meaning
 `tabSize` | `int` | size of tabulator in spaces. **project reindex is necessary after changing the value !**
 `handleRenamedFiles` | `boolean` | disables or enables handling of renamed files
 `historyEnabled` | `boolean` | enables or disables history for particular project
-`indexed` | boolean | marks the project (not) indexed. When the value is `False`, the project is not displayed in the web application.
+`indexed` | `boolean` | marks the project (not) indexed. When the value is `False`, the project is not displayed in the web application.
 `mergeCommitsEnabled` | `boolean` | enables or disables storing merge commits in history
 `bugPage` | `string` | URL of service where one can query information about bugs
 `bugPattern` | `string` | regular expression to extract bug identification. The regexp is expected to have a single group.
