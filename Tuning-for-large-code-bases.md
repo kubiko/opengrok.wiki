@@ -1,5 +1,7 @@
 If you landed on this page, chances are that you hit some problem w.r.t. scaling/latencies/performance etc. The initial step should be to setup [monitoring](https://github.com/oracle/opengrok/wiki/Monitoring) to see related problems more clearly.
 
+For both indexer and webapp, make sure to check how the operating system used deals with situations where allocated memory exceeds system resources. Specifically for Linux, make sure to avoid/tame the OOM killer to avoid nasty surprises like abrupt termination of the indexer process.
+
 ## JVM
 
 In general it is recommended to run both the indexer and web application with `-XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/some/sensible/place/to/store/jvm/dumps` in order to capture the JVM dumps in case of out-of-memory exception so that is possible to analyze the dumps with tools like `jhat` or http://www.eclipse.org/mat/
