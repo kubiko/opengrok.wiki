@@ -86,7 +86,7 @@ Alternatively, to debug the web application the most generic way would be to add
 For Tomcat, create the `bin/setenv.sh` file with the following contents:
 
 ```shell
-JAVA_OPTS="-agentlib:jdwp=transport=dt_socket,address=8000,server=y,suspend=n"
+JAVA_OPTS="-agentlib:jdwp=transport=dt_socket,address=8010,server=y,suspend=n"
 ```
 
 Then restart Tomcat and then you can simply use remote debugging from your IDE, i.e. in IDEA in the 'Run' menu, select 'Attach to Process' and IDEA will offer process selection automatically:
