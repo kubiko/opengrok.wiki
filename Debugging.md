@@ -93,6 +93,7 @@ Then restart Tomcat and then you can simply use remote debugging from your IDE, 
 
 [![attaching to Tomcat running with debugger](images/IDEA_ultimate-debug_web.png)](images/IDEA_ultimate-debug_web.png)
 
+For remote debugging in IDEA, go to the 'Run' menu, select 'Edit Configurations', add 'Remote JVM Debugging', choose the right port, select the `opengrok` module classpath, assign a name to the remote debugging target, hit 'Done'. Then from the 'Run' menu, choose 'Debug <whatever name was given to the remote target>'.
 
 ## Profiling
 
