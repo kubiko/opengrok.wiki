@@ -109,6 +109,9 @@ mappings:
 
 This will map statsd metric names to native Prometheus metric names with tags.
 
+Once the statsd exporter is running and starts receiving Statsd datagrams from the indexer,
+the metrics can be queried on http://localhost:9123/metrics
+
 The Prometheus config snippet can look like this:
 
 ```yml
