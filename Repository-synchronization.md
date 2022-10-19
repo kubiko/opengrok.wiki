@@ -67,6 +67,8 @@ projects:
       post: jdk_post.sh
   dpdk-next-net:
     strip_outgoing: true
+  special:
+    ignore: true
 ```
 
 In the above config, the `userland` project will be run with environment variables in the `proxy` section, plus it will also run scripts specified in the `hook` section before and after all its repositories are synchronized. The hook scripts will be run with the current working directory set to that of the project.
@@ -149,6 +151,10 @@ Some repositories under the project are not meant to be synchronized (e. g. the 
 ## Ignoring errors
 
 `opengrok-mirror` returns distinct codes that are interpreted by `opengrok-sync`. When a repository fails to sync, e.g. because there are uncommitted changes, `opengrok-mirror` returns 1 that signifies an error and `opengrok-sync` terminates the execution. To make it always return 0, the `ignore_errors` configuration property can be set both per project and on global configuration level. This setting is handy when using `opengrok-sync` with a project under development where uncommitted files are common occurrence.
+
+## Ignoring project completely
+
+Sometimes, running `opengrok-mirror` on a project is undesirable. For that, set the project propery `ignore` to `true` and the `opengrok-mirror` will skip it and return success.
 
 ## Batch mode
 
