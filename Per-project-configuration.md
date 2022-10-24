@@ -42,6 +42,7 @@ The setting of per-project tunables is done in [read-only configuration file](ht
 
 Property | Type | Meaning
 --------|------|---------------
+`annotationCacheEnabled` | `boolean` | enable annotation cache, generated during reindex
 `navigateWindowEnabled` | `boolean` | display navigate window automatically when browsing xrefs
 `tabSize` | `int` | size of tabulator in spaces. **project reindex is necessary after changing the value !**
 `handleRenamedFiles` | `boolean` | disables or enables handling of renamed files
