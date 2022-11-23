@@ -11,7 +11,7 @@ You need the following:
   - avoid Exuberant ctags, they are not maintained anymore and OpenGrok does not run with it
   - when on Linux distribution avoid using the ctags package from [snap](https://snapcraft.io/) since it employs security restrictions and fails during indexing
   - using ctags from [Chocolatey](https://chocolatey.org/) on Windows works fine
-- A servlet container like [GlassFish](https://glassfish.org) or [Tomcat](http://tomcat.apache.org) 10.0 (note that currently Tomcat 10.1 is not supported)
+- A servlet container like [GlassFish](https://glassfish.org) or [Tomcat](http://tomcat.apache.org) 10.0 or higher
   - should be using at the same version of Java as specified above or later
 - If history is needed, appropriate SCM binaries (in some cases also local CVS/Subversion repository) must be present on the system (e.g. [Subversion](http://subversion.tigris.org) or [Mercurial](http://www.selenic.com/mercurial/wiki/index.cgi) or SCCS or ... )
   - Git version 2.6 or higher for GIT repositories (see PR [#1314](https://github.com/oracle/opengrok/pull/1314) for more info)
