@@ -207,6 +207,7 @@ Tunable | Type | Meaning
 `contextSurround` | `int` | number of context lines to show before or after any match in search results. Default is 0.
 `fetchHistoryWhenNotInCache` | `boolean` | avoid generating history for individual files when indexing. This prevents excess commands if the history log for top-level directory of a project cannot be retrieved for some reason (e.g. the command to get the history log fails) at the cost of not having history for given project available (if projects are enabled). This is specific to SCMs that can generate history for directories (e.g. Mercurial, Git, ...).
 `displayRepositories` | `boolean` | If false, do not display listing or projects/repositories on the index page. Default true. This is handy if there is a huge amount of repositories/projects to keep the index page loading/rendering time low.
+`indexCheckTimeout` | `int` | How many seconds to wait for the check of index(es) during web app startup. Default value is 60 seconds.
 
 Read-only configuration snippet for the `authenticationTokens`:
 
