@@ -120,7 +120,7 @@ where the `sync.conf` file contents might look like this:
 
 ```YML
 commands:
-- command:
+- call:
   - http://localhost:8080/source/api/v1/messages
   - POST
   - cssClass: info
