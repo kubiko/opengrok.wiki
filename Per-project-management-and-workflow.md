@@ -121,13 +121,13 @@ where the `sync.conf` file contents might look like this:
 ```YML
 commands:
 - call:
-  uri: http://localhost:8080/source/api/v1/messages
-  method: POST
-  data:
-    cssClass: info
-    duration: PT1H
-    tags: ['%PROJECT%']
-    text: resync + reindex in progress
+    uri: http://localhost:8080/source/api/v1/messages
+    method: POST
+    data:
+      cssClass: info
+      duration: PT1H
+      tags: ['%PROJECT%']
+      text: resync + reindex in progress
 - command: [sudo, -u, wsmirror, /opengrok/dist/bin/opengrok-mirror, -c, /opengrok/etc/mirror-config.yml, -U, 'http://localhost:8080/source']
 - command: [sudo, -u, webservd, /opengrok/dist/bin/opengrok-reindex-project, -J=-d64,
     '-J=-XX:-UseGCOverheadLimit', -J=-Xmx16g, -J=-server, --jar, /opengrok/dist/lib/opengrok.jar,
@@ -198,12 +198,12 @@ In the configuration, each command that does an API call, can specify set of HTT
 
 ```yml
 - call:
-  uri: 'http://192.160.0.1:8080/source/api/v1/messages?tag=%PROJECT%'
-  method: DELETE
-  data: 'resync + reindex in progress'
-  headers:
-    'Content-type': 'text/plain'
-    'Authorization': 'Bearer foobar'
+    uri: 'http://192.160.0.1:8080/source/api/v1/messages?tag=%PROJECT%'
+    method: DELETE
+    data: 'resync + reindex in progress'
+    headers:
+      'Content-type': 'text/plain'
+      'Authorization': 'Bearer foobar'
 ```
 
 Also, it is possible to specify common set of headers to be used for each RESTful API command with top level `headers` item:
@@ -214,14 +214,14 @@ headers:
   'X-another-header': 'whoohooo'
 commands:
 - call:
-  uri: http://192.160.0.1:8080/source/api/v1/messages
-  method: POST
-  data:
-    messageLevel: warning
-    duration: PT1H
-    tags: ['%PROJECT%']
-    text: resync + reindex in progress
-  headers:
+    uri: http://192.160.0.1:8080/source/api/v1/messages
+    method: POST
+    data:
+      messageLevel: warning
+      duration: PT1H
+      tags: ['%PROJECT%']
+      text: resync + reindex in progress
+    headers:
       'X-special-header': 'foo'
       'X-just-another-header': 'ha'
 ...
