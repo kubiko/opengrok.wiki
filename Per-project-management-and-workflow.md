@@ -121,9 +121,10 @@ where the `sync.conf` file contents might look like this:
 ```YML
 commands:
 - call:
-  - http://localhost:8080/source/api/v1/messages
-  - POST
-  - cssClass: info
+  uri: http://localhost:8080/source/api/v1/messages
+  method: POST
+  data:
+    cssClass: info
     duration: PT1H
     tags: ['%PROJECT%']
     text: resync + reindex in progress
