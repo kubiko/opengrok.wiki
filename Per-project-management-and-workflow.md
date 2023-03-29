@@ -128,20 +128,27 @@ commands:
       duration: PT1H
       tags: ['%PROJECT%']
       text: resync + reindex in progress
-- command: [sudo, -u, wsmirror, /opengrok/dist/bin/opengrok-mirror, -c, /opengrok/etc/mirror-config.yml, -U, 'http://localhost:8080/source']
-- command: [sudo, -u, webservd, /opengrok/dist/bin/opengrok-reindex-project, -J=-d64,
-    '-J=-XX:-UseGCOverheadLimit', -J=-Xmx16g, -J=-server, --jar, /opengrok/dist/lib/opengrok.jar,
-    -t, /opengrok/etc/logging.properties.template, -p, '%PROJ%', -d, /opengrok/log/%PROJECT%,
-    -P, '%PROJECT%', -U, 'http://localhost:8080/source', --, --renamedHistory, 'on', -r, dirbased, -G, -m, '256', -c,
-    /usr/local/bin/ctags, -U, 'http://localhost:8080/source', -o, /opengrok/etc/ctags.config,
-    -H, '%PROJECT%']
-  env: {LC_ALL: en_US.UTF-8}
-  limits: {RLIMIT_NOFILE: 1024}
-- command: ['http://localhost:8080/source/api/v1/messages?tag=%PROJECT%', DELETE,
-    '']
+- command:
+    args: [sudo, -u, wsmirror, /opengrok/dist/bin/opengrok-mirror, -c, /opengrok/etc/mirror-config.yml, -U, 'http://localhost:8080/source']
+- command: 
+    args: [sudo, -u, webservd, /opengrok/dist/bin/opengrok-reindex-project, -J=-d64,
+      '-J=-XX:-UseGCOverheadLimit', -J=-Xmx16g, -J=-server, --jar, /opengrok/dist/lib/opengrok.jar,
+      -t, /opengrok/etc/logging.properties.template, -p, '%PROJ%', -d, /opengrok/log/%PROJECT%,
+      -P, '%PROJECT%', -U, 'http://localhost:8080/source', --, --renamedHistory, 'on', -r, dirbased, -G, -m, '256', -c,
+      /usr/local/bin/ctags, -U, 'http://localhost:8080/source', -o, /opengrok/etc/ctags.config,
+      -H, '%PROJECT%']
+    env: {LC_ALL: en_US.UTF-8}
+    limits: {RLIMIT_NOFILE: 1024}
+- call:
+    uri: 'http://localhost:8080/source/api/v1/messages?tag=%PROJECT%'
+    method: DELETE
+    data: ''
 - command: [/scripts/check-indexer-logs.ksh]
 cleanup:
-  - command: ['http://localhost:8080/source/api/v1/messages?tag=%PROJECT%', DELETE, '']
+  - call:
+      uri: 'http://localhost:8080/source/api/v1/messages?tag=%PROJECT%'
+      method: DELETE
+      data: ''
 ```
 
 **Note: the above `-U 'http://localhost:8080/source'` twice in `opengrok-reindex-project` arguments is not a typo. It must be specified twice - for the python and for the indexer.**
