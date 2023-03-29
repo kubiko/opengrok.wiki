@@ -196,11 +196,12 @@ Note that if the web application is listening on non-standard host or port (`loc
 In the configuration, each command that does an API call, can specify set of HTTP headers via dictionary in the 4th element of the list, e.g.:
 
 ```yml
-- command:
-  - 'http://192.160.0.1:8080/source/api/v1/messages?tag=%PROJECT%'
-  - DELETE
-  - 'resync + reindex in progress'
-  - 'Content-type': 'text/plain'
+- call:
+  uri: 'http://192.160.0.1:8080/source/api/v1/messages?tag=%PROJECT%'
+  method: DELETE
+  data: 'resync + reindex in progress'
+  headers:
+    'Content-type': 'text/plain'
     'Authorization': 'Bearer foobar'
 ```
 
@@ -211,15 +212,17 @@ headers:
   'Authorization': 'Bearer foobar'
   'X-another-header': 'whoohooo'
 commands:
-- command:
-  - http://192.160.0.1:8080/source/api/v1/messages
-  - POST
-  - messageLevel: warning
+- call:
+  uri: http://192.160.0.1:8080/source/api/v1/messages
+  method: POST
+  data:
+    messageLevel: warning
     duration: PT1H
     tags: ['%PROJECT%']
     text: resync + reindex in progress
-  - 'X-special-header': 'foo'
-    'X-just-another-header': 'ha'
+  headers:
+      'X-special-header': 'foo'
+      'X-just-another-header': 'ha'
 ...
 ```
 
