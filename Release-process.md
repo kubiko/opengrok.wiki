@@ -2,7 +2,7 @@ This page is meant for OpenGrok developers.
 
 # Semantic versioning
 
-The version string is in the form of x.y.z. If y changes, this is considered major release, usually requires reindex from scratch. If only z changes, just redeploy new web application and keep going.
+The version string is in the form of `x.y.z`. If `y` or `x` changes, this usually requires reindex from scratch. If only `z` changes, just redeploy new web application and keep going.
 
 # Release criteria
 
