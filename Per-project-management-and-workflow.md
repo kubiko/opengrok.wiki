@@ -143,7 +143,8 @@ commands:
     uri: 'http://localhost:8080/source/api/v1/messages?tag=%PROJECT%'
     method: DELETE
     data: ''
-- command: [/scripts/check-indexer-logs.ksh]
+- command:
+    args: [/scripts/check-indexer-logs.ksh]
 cleanup:
   - call:
       uri: 'http://localhost:8080/source/api/v1/messages?tag=%PROJECT%'
